@@ -1898,6 +1898,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001130464,BLACK HILLS CORP /SD/,operating,4911,Electric Services,SD,1231,United States
 0001130598,"Traws Pharma, Inc.",operating,2834,Pharmaceutical Preparations,DE,1231,United States
 0001130713,"NEIGHBORHOOD INTELLIGENCE, INC.",operating,5961,Retail-Catalog & Mail-Order Houses,DE,1231,United States
+0001131013,GuideStone Funds,investment,,,DE,1231,United States
 0001131343,ALTERITY THERAPEUTICS LTD,other,2834,Pharmaceutical Preparations,Australia,0630,Australia
 0001131383,STANTEC INC,other,8711,Services-Engineering Services,,,Canada
 0001131399,GSK plc,other,2834,Pharmaceutical Preparations,United Kingdom,,United Kingdom
@@ -6299,6 +6300,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002143673,Uranium Royalty Corp.,operating,1090,Miscellaneous Metal Ores,DE,0430,United States
 0002143850,"CITY THERAPEUTICS, INC.",other,2834,Pharmaceutical Preparations,DE,1231,United States
 0002145089,WINDWARD BIO GROUP AG,other,2836,"Biological Products, (No Diagnostic Substances)",Switzerland,1231,Switzerland
+0002145371,"Quantum Space, Inc.",other,3760,Guided Missiles & Space Vehicles & Parts,DE,1231,United States
 0002145659,JATT III Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002146310,Inflection Point Acquisition Corp. VIII,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002147219,Rainier Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
