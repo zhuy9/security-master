@@ -2185,6 +2185,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001281895,"ROCKET PHARMACEUTICALS, INC.",operating,2834,Pharmaceutical Preparations,DE,1231,United States
 0001281926,Eaton Vance Tax-Advantaged Global Dividend Opportunities Fund,other,,,,1031,United States
 0001282224,"Dolphin Entertainment, Inc.",operating,7200,Services-Personal Services,FL,1231,United States
+0001282631,NETLIST INC,operating,3674,Semiconductors & Related Devices,DE,0102,United States
 0001282637,NEWMARKET CORP,operating,2860,Industrial Organic Chemicals,VA,1231,United States
 0001282648,BATTALION OIL CORP,operating,1311,Crude Petroleum & Natural Gas,DE,1231,United States
 0001282957,GABELLI GLOBAL UTILITY & INCOME TRUST,other,,,DE,1231,United States
@@ -3007,6 +3008,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001507079,"Floor & Decor Holdings, Inc.",operating,5211,Retail-Lumber & Other Building Materials Dealers,DE,1231,United States
 0001507605,"MARA Holdings, Inc.",operating,6199,Finance Services,NV,1231,United States
 0001507957,Ideal Power Inc.,operating,3674,Semiconductors & Related Devices,DE,1231,United States
+0001508033,Staysail Series Trust,investment,,,DE,0831,United States
 0001508475,"VNET Group, Inc.",other,7370,"Services-Computer Programming, Data Processing, Etc.",,,China
 0001508478,Arcos Dorados Holdings Inc.,other,5812,Retail-Eating  Places,,1231,Uruguay
 0001508655,"Sixth Street Specialty Lending, Inc.",operating,,,DE,1231,United States
@@ -5079,6 +5081,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001881472,Magic Empire Global Ltd,other,6199,Finance Services,"Virgin Islands, British",1231,Hong Kong
 0001881487,ProFrac Holding Corp.,operating,1389,"Oil & Gas Field Services, NEC",DE,1231,United States
 0001881551,Solidion Technology Inc.,operating,3690,"Miscellaneous Electrical Machinery, Equipment & Supplies",DE,1231,United States
+0001882198,Athena Technology Acquisition Corp. II,operating,4955,Hazardous Waste Management,DE,1231,United States
 0001882782,"Odyssey Therapeutics, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
 0001882879,Goldman Sachs ETF Trust II,investment,,,DE,0831,United States
 0001883085,Pagaya Technologies Ltd.,operating,6199,Finance Services,Israel,1231,United States
@@ -5242,6 +5245,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001931717,CCSC Technology International Holdings Ltd,other,3640,Electric Lighting & Wiring Equipment,Cayman Islands,0331,Hong Kong
 0001932072,LOBO TECHNOLOGIES LTD.,other,3751,"Motorcycles, Bicycles & Parts",,,China
 0001932393,GE HealthCare Technologies Inc.,operating,3844,X-Ray Apparatus & Tubes & Related Irradiation Apparatus,DE,1231,United States
+0001932470,AgiiPlus Inc.,other,6500,Real Estate,Cayman Islands,1231,China
 0001932737,ROBO.AI INC.,other,3711,Motor Vehicles & Passenger Car Bodies,Cayman Islands,1231,United Arab Emirates
 0001932770,Here Group Ltd,other,5945,"Retail-Hobby, Toy & Game Shops",Cayman Islands,0630,China
 0001933021,Plutus Financial Group Ltd,other,6200,"Security & Commodity Brokers, Dealers, Exchanges & Services",Cayman Islands,1231,China
@@ -6297,6 +6301,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002140030,"Thunder Bridge Capital Partners V, Ltd.",operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002141406,Accelevation Holdings Corp.,operating,3620,Electrical Industrial Apparatus,DE,1231,United States
 0002141616,Amaero Inc.,operating,3390,Miscellaneous Primary Metal Products,DE,1231,United States
+0002142855,"PBT Land & Minerals, Inc.",operating,6792,Oil Royalty Traders,TX,1231,United States
 0002143673,Uranium Royalty Corp.,operating,1090,Miscellaneous Metal Ores,DE,0430,United States
 0002143850,"CITY THERAPEUTICS, INC.",other,2834,Pharmaceutical Preparations,DE,1231,United States
 0002145089,WINDWARD BIO GROUP AG,other,2836,"Biological Products, (No Diagnostic Substances)",Switzerland,1231,Switzerland
