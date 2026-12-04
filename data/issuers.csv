@@ -590,6 +590,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0000720672,STIFEL FINANCIAL CORP,operating,6211,"Security Brokers, Dealers & Flotation Companies",DE,1231,United States
 0000720858,INVESTORS TITLE CO,operating,6361,Title Insurance,NC,1231,United States
 0000721371,CARDINAL HEALTH INC,operating,5122,"Wholesale-Drugs, Proprietaries & Druggists' Sundries",OH,0630,United States
+0000721693,Smart Powerr Corp.,operating,7389,"Services-Business Services, NEC",NV,1231,China
 0000721994,LAKELAND FINANCIAL CORP,operating,6022,State Commercial Banks,IN,1231,United States
 0000722313,NORTECH SYSTEMS INC,operating,3679,"Electronic Components, NEC",MN,1231,United States
 0000722572,FRANKLIN WIRELESS CORP,operating,3661,Telephone & Telegraph Apparatus,NV,0630,United States
@@ -1125,6 +1126,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0000891478,"Banco Santander, S.A.",other,6029,"Commercial Banks, NEC",Spain,1231,Spain
 0000891482,FULL HOUSE RESORTS INC,operating,7011,Hotels & Motels,DE,1231,United States
 0000891532,PERMA FIX ENVIRONMENTAL SERVICES INC,operating,4955,Hazardous Waste Management,DE,1231,United States
+0000891944,HENNESSY FUNDS TRUST,investment,,,DE,0630,United States
 0000892450,KT CORP,other,4813,Telephone Communications (No Radiotelephone),,1231,Republic of
 0000892992,NUVEEN ARIZONA QUALITY MUNICIPAL INCOME FUND,other,,,MA,0228,United States
 0000893538,SM Energy Co,operating,1311,Crude Petroleum & Natural Gas,DE,1231,United States
@@ -6186,6 +6188,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002102041,Inflection Point Acquisition Corp. VI,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002102123,Apogee Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002102155,Quantum Leap Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
+0002102713,Kensington Capital Acquisition Corp. VI,operating,2810,Industrial Inorganic Chemicals,Cayman Islands,1231,United States
 0002102771,Keystone Acquisition Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002102907,Resolution Minerals Ltd,other,1040,Gold and Silver Ores,Australia,0630,Australia
 0002103076,OPAY Ltd,other,6099,"Functions Related To Depository Banking, NEC",Cayman Islands,1231,Singapore
@@ -6294,6 +6297,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002137497,William Blair ETF Trust,investment,,,DE,1231,United States
 0002137679,OceanLight Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,0531,United States
 0002137777,Research Alliance Corp IV,operating,6770,Blank Checks,Cayman Islands,1231,United States
+0002137779,Research Alliance Corp V,other,6770,Blank Checks,Cayman Islands,1231,United States
 0002137965,TCGX Acquisition Corp.,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
 0002138186,"Narragansett Bancorp, Inc.",operating,6036,"Savings Institutions, Not Federally Chartered",,1231,United States
 0002139097,"TRex Bio, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
@@ -6312,5 +6316,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002148436,Southport Acquisition Corp. II,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002149916,TCGX Acquisition Corp. II,other,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
 0002152623,"Navient Holdings, Inc.",operating,6211,"Security Brokers, Dealers & Flotation Companies",DE,1231,United States
+0002152859,Navigator Gas plc,other,4412,Deep Sea Foreign Transportation of  Freight,United Kingdom,1231,United Kingdom
 0002153598,Frazier Life Sciences Acquisition Corp. II,other,6770,Blank Checks,Cayman Islands,1231,United States
 0002155396,Brookfield Infrastructure Partners Inc.,other,,,"British Columbia, Canada",1231,United States
+0002161815,Brookfield Corp Ltd.,other,6512,Opeators of  Nonresidential Buildings,Bermuda,1231,United States
