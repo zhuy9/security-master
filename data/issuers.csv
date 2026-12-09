@@ -4112,6 +4112,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001737953,"Replimune Group, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,0331,United States
 0001737995,"SkyAI, Inc.",operating,6199,Finance Services,NV,1231,United States
 0001738021,"Compass Therapeutics, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
+0001738699,WISeQey Corp.,other,7374,Services-Computer Processing & Data Preparation,"Virgin Islands, British",1231,Switzerland
 0001738758,"Cheer Holding, Inc.",operating,7374,Services-Computer Processing & Data Preparation,Cayman Islands,1231,China
 0001738827,"KLX Energy Services Holdings, Inc.",operating,1389,"Oil & Gas Field Services, NEC",,1231,United States
 0001738906,"111, Inc.",other,5912,Retail-Drug Stores and Proprietary Stores,Cayman Islands,1231,China
@@ -5323,6 +5324,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001951070,"McGraw Hill, Inc.",operating,2741,Miscellaneous Publishing,DE,0331,United States
 0001951089,Critical Metals Corp.,other,1000,Metal Mining,"Virgin Islands, British",,Australia
 0001951222,SEALSQ Corp,other,3674,Semiconductors & Related Devices,"Virgin Islands, British",1231,Switzerland
+0001951229,Reitar Logtech Holdings Ltd,other,6510,Real Estate Operators (No Developers) & Lessors,Cayman Islands,0331,Hong Kong
 0001951276,"SR Bancorp, Inc.",operating,6036,"Savings Institutions, Not Federally Chartered",MD,0630,United States
 0001951294,Forcendra Holding Ltd,other,7311,Services-Advertising Agencies,"Virgin Islands, British",1231,Singapore
 0001951667,CHEETAH NET SUPPLY CHAIN SERVICE INC.,operating,5010,Wholesale-Motor Vehicles & Motor Vehicle Parts & Supplies,DE,1231,United States
@@ -6310,6 +6312,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002143850,"CITY THERAPEUTICS, INC.",other,2834,Pharmaceutical Preparations,DE,1231,United States
 0002145089,WINDWARD BIO GROUP AG,other,2836,"Biological Products, (No Diagnostic Substances)",Switzerland,1231,Switzerland
 0002145371,"Quantum Space, Inc.",other,3760,Guided Missiles & Space Vehicles & Parts,DE,1231,United States
+0002145470,DS SMITH PLC,other,2650,Paperboard Containers & Boxes,United Kingdom,0430,United Kingdom
 0002145659,JATT III Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002146310,Inflection Point Acquisition Corp. VIII,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002147219,Rainier Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States

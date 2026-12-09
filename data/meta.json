@@ -1,24 +1,24 @@
 {
-  "built": "2026-12-08",
+  "built": "2026-12-09",
   "sector_scheme": "sic11-v2",
   "sec_last_modified": {
-    "exchange": "Fri, 04 Dec 2026 21:03:27 GMT",
-    "mf": "Fri, 04 Dec 2026 21:03:04 GMT"
+    "exchange": "Tue, 08 Dec 2026 22:22:11 GMT",
+    "mf": "Tue, 08 Dec 2026 22:21:55 GMT"
   },
   "counts": {
     "active": 11999,
-    "delisted": 164,
-    "active_with_cik": 10841,
-    "issuers": 6321,
+    "delisted": 167,
+    "active_with_cik": 10843,
+    "issuers": 6324,
     "by_type": {
-      "ADR": 376,
+      "ADR": 377,
       "Closed-End Fund": 356,
       "Common Stock": 4949,
-      "ETP": 6090,
+      "ETP": 6091,
       "Ltd Part": 7,
       "MLP": 27,
       "NY Reg Shrs": 5,
-      "REIT": 180,
+      "REIT": 178,
       "Royalty Trst": 9
     }
   }
