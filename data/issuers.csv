@@ -1330,6 +1330,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0000929869,RELX PLC,other,7389,"Services-Business Services, NEC",United Kingdom,1231,United Kingdom
 0000930157,RENTOKIL INITIAL PLC /FI,other,8741,Services-Management Services,United Kingdom,1231,United Kingdom
 0000930236,REDWOOD TRUST INC,operating,6798,Real Estate Investment Trusts,MD,1231,United States
+0000930245,Agassi Sports Entertainment Corp.,operating,5900,Retail-Miscellaneous Retail,NV,1231,United States
 0000930420,KFORCE INC,operating,7363,Services-Help Supply Services,FL,1231,United States
 0000930667,"iShares, Inc.",investment,,,MD,0831,United States
 0000931015,Polaris Inc.,operating,3790,Miscellaneous Transportation Equipment,DE,1231,United States
@@ -5312,6 +5313,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001947016,"Starfighters Space, Inc.",operating,4512,"Air Transportation, Scheduled",DE,1231,United States
 0001947210,"High Roller Technologies, Inc.",operating,7900,Services-Amusement & Recreation Services,DE,1231,United States
 0001947244,U.S. GoldMining Inc.,operating,1040,Gold and Silver Ores,NV,1231,Canada
+0001947463,"National Capital Bancorp, Inc.",operating,6022,State Commercial Banks,VA,1231,United States
 0001948099,Mingteng International Corp Inc.,other,3442,"Metal Doors, Sash, Frames, Moldings & Trim",,1231,China
 0001948294,CL Workshop Group Ltd,other,2400,Lumber & Wood Products (No Furniture),"Virgin Islands, British",1231,Macau
 0001948436,J-Long Group Ltd,other,5600,Retail-Apparel & Accessory Stores,Cayman Islands,,Hong Kong
@@ -6291,6 +6293,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002133136,Market Technology Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002133239,Southern Cross Acquisition II Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002133719,NorthStrive Acquisition Corp I.,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
+0002133939,Football Manager SPAC Inc.,other,6770,Blank Checks,Cayman Islands,1231,Italy
 0002134856,Xterax Corp II,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002135590,Capital Group Multi-Asset Income ETF,investment,,,DE,0531,United States
 0002135658,Capital Group Multi-Asset Income Builder ETF,investment,,,DE,0531,United States
@@ -6305,8 +6308,10 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002139097,"TRex Bio, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
 0002139246,Viking Acquisition Corp. II,operating,6770,Blank Checks,DE,1231,United States
 0002140030,"Thunder Bridge Capital Partners V, Ltd.",operating,6770,Blank Checks,Cayman Islands,1231,United States
+0002140859,Talawar Tx Inc.,operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
 0002141406,Accelevation Holdings Corp.,operating,3620,Electrical Industrial Apparatus,DE,1231,United States
 0002141616,Amaero Inc.,operating,3390,Miscellaneous Primary Metal Products,DE,1231,United States
+0002142627,BHAV Acquisition Corp II,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
 0002142855,"PBT Land & Minerals, Inc.",operating,6792,Oil Royalty Traders,TX,1231,United States
 0002143673,Uranium Royalty Corp.,operating,1090,Miscellaneous Metal Ores,DE,0430,United States
 0002143850,"CITY THERAPEUTICS, INC.",other,2834,Pharmaceutical Preparations,DE,1231,United States
