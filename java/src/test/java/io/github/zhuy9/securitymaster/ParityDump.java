@@ -25,13 +25,19 @@ final class ParityDump {
         for (String line : Files.readAllLines(Path.of(args[1]), StandardCharsets.UTF_8)) {
             String[] kq = line.split("\t", 2);
             String q = kq[1];
-            switch (kq[0]) {
+            String kind = kq[0];
+            switch (kind) {
                 case "COLS" -> out.add(names(Security.class) + "\t" + names(Issuer.class));
                 case "COUNTS" -> out.add(SecurityMaster.securities().size() + " " + SecurityMaster.securities(false).size()
                         + " " + SecurityMaster.issuers().size());
                 case "META" -> out.add(SecurityMaster.meta().commit() + "\t" + esc(SecurityMaster.meta().json()));
                 case "ROWS" -> SecurityMaster.securities(false).forEach(r -> out.add(row(r)));
                 case "ISSUERS" -> SecurityMaster.issuers().forEach(r -> out.add(row(r)));
+                case "ACTIVE", "ALL" -> {
+                    var listings = SecurityMaster.securitiesForIssuer(q, kind.equals("ACTIVE"));
+                    out.add(kind + " " + q + " " + listings.size());
+                    listings.forEach(r -> out.add(row(r)));
+                }
                 case "SEC" -> out.add(SecurityMaster.security(q).map(ParityDump::row).orElse("NONE"));
                 case "CIK" -> out.add(SecurityMaster.issuer(q).map(ParityDump::row).orElse("NONE"));
                 case "CIKINT" -> out.add(SecurityMaster.issuer(Long.parseLong(q)).map(ParityDump::row).orElse("NONE"));
