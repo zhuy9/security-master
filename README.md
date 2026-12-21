@@ -117,7 +117,8 @@ It caches, refreshes and pins exactly like the Python client and reads the same 
 above. `Security` and `Issuer` are records with one `String` per column, in camel case
 (`compositeFigi()`, `sicDescription()`), and `""` means unknown. `meta()` returns `meta.json`
 unparsed, for your JSON library; there is no `frame()`. The cache file is `<ref>.java.xml`, next to
-the Python client's `<ref>.json`. Behind a proxy it reads `https_proxy` and `no_proxy` as Python
+the Python client's `<ref>.json`. Java also requests gzip and compresses new cache files.
+Older Java clients need network access if they encounter a compressed cache. Behind a proxy it reads `https_proxy` and `no_proxy` as Python
 does, or the JVM's `-Dhttps.proxyHost` and `-Djava.net.useSystemProxies=true`; proxy logins are not
 supported.
 
