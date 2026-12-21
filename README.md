@@ -74,6 +74,10 @@ long-running service picks up each weekday's build within the hour without resta
 already got back never changes. If GitHub is unreachable, the copy in hand keeps serving; if the
 cache directory isn't writable, or there is no home directory, it runs from memory.
 
+The client requests gzip over HTTP and compresses new cache files. It can read older plain
+JSON caches. Older clients sharing the directory cannot read compressed caches and will
+need network access to download a fresh copy.
+
 | Variable | Default | |
 | --- | --- | --- |
 | `SECURITY_MASTER_TTL` | `3600` | Seconds between checks for a new build. `sm.refresh()` checks now, and raises if it can't. |

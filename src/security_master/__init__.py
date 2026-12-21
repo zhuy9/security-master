@@ -28,6 +28,7 @@ import contextlib
 import copy
 import csv
 import dataclasses
+import gzip
 import http.client
 import io
 import json
@@ -38,6 +39,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import zlib
 from pathlib import Path
 
 __all__ = ["frame", "issuer", "issuers", "meta", "refresh", "securities", "security"]
@@ -79,8 +81,15 @@ def _http(url: str, tries: int = 3) -> bytes:
     """GET with three tries: one dropped connection must not fail a whole run. A 4xx is final."""
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=30) as resp:
-                return resp.read()
+            request = urllib.request.Request(url, headers={"Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(request, timeout=30) as resp:
+                body = resp.read()
+                if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                    try:
+                        return gzip.decompress(body)
+                    except (EOFError, zlib.error) as e:
+                        raise OSError("invalid gzip response") from e
+                return body
         except (OSError, http.client.HTTPException) as e:
             if attempt == tries - 1 or getattr(e, "code", 500) < 500:
                 raise
@@ -121,7 +130,7 @@ def _save(path: Path | None, raw: dict) -> None:
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps(raw))
+        tmp.write_bytes(gzip.compress(json.dumps(raw).encode(), compresslevel=1))
         os.replace(tmp, path)
         _touch(path)
     except OSError:
@@ -133,8 +142,11 @@ def _read(path: Path | None) -> dict | None:
     if path is None:
         return None
     try:
-        raw = json.loads(path.read_text())
-    except (OSError, ValueError):
+        body = path.read_bytes()
+        if body.startswith(b"\x1f\x8b"):  # older caches are plain JSON
+            body = gzip.decompress(body)
+        raw = json.loads(body)
+    except (OSError, ValueError, EOFError, zlib.error):
         return None
     return raw if isinstance(raw, dict) and {"commit", *FILES} <= raw.keys() else None
 
