@@ -4,6 +4,9 @@ on:
   push: # test the Java client when it, the Python client it mirrors, or the columns change; only a java-v* release uploads
     branches: [main]
     paths: ["java/**", "src/security_master/**", "src/build.py", ".github/workflows/java.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["java/**", "src/security_master/**", "src/build.py", ".github/workflows/java.yml"]
   release:
     types: [published]
   workflow_dispatch:
