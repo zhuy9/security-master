@@ -49,12 +49,17 @@ def camel(cols: list[str]) -> str:
 
 def queries() -> list[tuple[str, str]]:
     qs = [("COLS", ""), ("COUNTS", ""), ("META", ""), ("ROWS", ""), ("ISSUERS", "")]
+    ciks = set()
     for r in sm.securities(active_only=False):
+        if r["cik"]:
+            ciks.add(r["cik"])
         f, t = r["composite_figi"], r["ticker"]
         forms = (f, f.lower(), t, t.replace("-", "."), t.replace("-", "/"), t.replace("-", " "), t.lower(), f" {t}\u00a0")
         qs += [("SEC", q) for q in forms] + [("CIK", r["cik"])]
     for i in sm.issuers():
         qs += [("CIK", i["cik"]), ("CIKINT", str(int(i["cik"])))]
+    for cik in sorted(ciks):
+        qs.extend([("ACTIVE", str(int(cik))), ("ALL", cik)])
     return qs + [("SEC", q) for q in ODD] + [("CIK", q) for q in ODD_CIKS] + [("CIKINT", str(q)) for q in ODD_INTS]
 
 
@@ -69,6 +74,9 @@ def answer(kind: str, q: str, meta_json: str) -> list[str]:
         return [row(r, SECURITY_COLS) for r in sm.securities(active_only=False)]
     if kind == "ISSUERS":
         return [row(r, ISSUER_COLS) for r in sm.issuers()]
+    if kind in ("ACTIVE", "ALL"):
+        listings = sm.securities_for_issuer(q, active_only=kind == "ACTIVE")
+        return [f"{kind} {q} {len(listings)}", *[row(r, SECURITY_COLS) for r in listings]]
     if kind == "SEC":
         return [row(sm.security(q), SECURITY_COLS)]
     return [row(sm.issuer(int(q) if kind == "CIKINT" else q), ISSUER_COLS)]
@@ -93,7 +101,7 @@ def check_parity() -> int:
     for n, (p, j) in enumerate(zip(python, java), 1):
         assert p == j, f"line {n} of {files['python'].name} and {files['java'].name} differs:\n{p}\n{j}"
     assert len(python) == len(java), (len(python), len(java))
-    return sum(kind in ("SEC", "CIK", "CIKINT") for kind, _ in qs)
+    return sum(kind in ("SEC", "CIK", "CIKINT", "ACTIVE", "ALL") for kind, _ in qs)
 
 
 if __name__ == "__main__":
