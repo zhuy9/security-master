@@ -222,6 +222,16 @@ public final class SecurityMasterTest {
         check(e.getMessage().contains("SECURITY_MASTER_REF") && e.getMessage().contains("no-such-tag"), e);
     }
 
+    static void testBadCachedSchemaIsReplaced() throws IOException {
+        for (String pin : new String[]{null, V1}) {
+            fresh(pin);
+            Path path = SecurityMaster.cacheFile(pin);
+            SecurityMaster.save(path, new SecurityMaster.Raw(V1, "{}", "wrong\nx\n", ISSUERS));
+            check(SecurityMaster.security("AAPL").isPresent(), "reloaded invalid cache");
+            check(SecurityMaster.read(path).securities().equals(COMMITS.get(V1).get("securities.csv")), "cache repaired");
+        }
+    }
+
     static void testLookups() throws IOException {
         fresh(null);
         for (String form : List.of("BRK-B", "BRK.B", "brk/b", "BRK B", " BRK-B\u00a0", "BBG000DWG505")) {
