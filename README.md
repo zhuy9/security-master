@@ -30,6 +30,7 @@ import security_master as sm
 sm.security("BRK.B")          # by ticker, in any form: BRK.B, BRK/B, BRK B, BRK-B
 sm.security("BBG000DWG505")   # by composite FIGI
 sm.issuer(1067983)            # by SEC CIK, with or without leading zeros
+sm.securities_for_issuer(1067983)  # active listings in file order, or pass active_only=False for all
 sm.securities()               # every active row as dicts; securities(active_only=False) for all
 sm.frame()                    # pandas DataFrame of securities joined to issuers
 sm.meta()                     # build date, counts, and the commit the data comes from
@@ -73,6 +74,10 @@ and, if a new build landed, downloads the files at that commit and swaps them in
 long-running service picks up each weekday's build within the hour without restarting. A row you
 already got back never changes. If GitHub is unreachable, the copy in hand keeps serving; if the
 cache directory isn't writable, or there is no home directory, it runs from memory.
+
+The client requests gzip over HTTP and compresses new cache files. It can read older plain
+JSON caches. Older clients sharing the directory cannot read compressed caches and will
+need network access to download a fresh copy.
 
 | Variable | Default | |
 | --- | --- | --- |

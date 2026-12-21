@@ -590,6 +590,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0000720672,STIFEL FINANCIAL CORP,operating,6211,"Security Brokers, Dealers & Flotation Companies",DE,1231,United States
 0000720858,INVESTORS TITLE CO,operating,6361,Title Insurance,NC,1231,United States
 0000721371,CARDINAL HEALTH INC,operating,5122,"Wholesale-Drugs, Proprietaries & Druggists' Sundries",OH,0630,United States
+0000721693,Smart Powerr Corp.,operating,7389,"Services-Business Services, NEC",NV,1231,China
 0000721994,LAKELAND FINANCIAL CORP,operating,6022,State Commercial Banks,IN,1231,United States
 0000722313,NORTECH SYSTEMS INC,operating,3679,"Electronic Components, NEC",MN,1231,United States
 0000722572,FRANKLIN WIRELESS CORP,operating,3661,Telephone & Telegraph Apparatus,NV,0630,United States
@@ -637,6 +638,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0000739421,CITIZENS FINANCIAL SERVICES INC,operating,6022,State Commercial Banks,PA,1231,United States
 0000740260,"Ventas, Inc.",operating,6798,Real Estate Investment Trusts,DE,1231,United States
 0000740664,R F INDUSTRIES LTD,operating,3678,Electronic Connectors,NV,1031,United States
+0000740806,F&M BANK CORP,operating,6022,State Commercial Banks,VA,1231,United States
 0000742278,RPC INC,operating,1389,"Oil & Gas Field Services, NEC",,1231,United States
 0000743367,BAR HARBOR BANKSHARES,operating,6022,State Commercial Banks,ME,1231,United States
 0000744187,REX AMERICAN RESOURCES Corp,operating,2860,Industrial Organic Chemicals,DE,0131,United States
@@ -1124,6 +1126,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0000891478,"Banco Santander, S.A.",other,6029,"Commercial Banks, NEC",Spain,1231,Spain
 0000891482,FULL HOUSE RESORTS INC,operating,7011,Hotels & Motels,DE,1231,United States
 0000891532,PERMA FIX ENVIRONMENTAL SERVICES INC,operating,4955,Hazardous Waste Management,DE,1231,United States
+0000891944,HENNESSY FUNDS TRUST,investment,,,DE,0630,United States
 0000892450,KT CORP,other,4813,Telephone Communications (No Radiotelephone),,1231,Republic of
 0000892992,NUVEEN ARIZONA QUALITY MUNICIPAL INCOME FUND,other,,,MA,0228,United States
 0000893538,SM Energy Co,operating,1311,Crude Petroleum & Natural Gas,DE,1231,United States
@@ -1327,6 +1330,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0000929869,RELX PLC,other,7389,"Services-Business Services, NEC",United Kingdom,1231,United Kingdom
 0000930157,RENTOKIL INITIAL PLC /FI,other,8741,Services-Management Services,United Kingdom,1231,United Kingdom
 0000930236,REDWOOD TRUST INC,operating,6798,Real Estate Investment Trusts,MD,1231,United States
+0000930245,Agassi Sports Entertainment Corp.,operating,5900,Retail-Miscellaneous Retail,NV,1231,United States
 0000930420,KFORCE INC,operating,7363,Services-Help Supply Services,FL,1231,United States
 0000930667,"iShares, Inc.",investment,,,MD,0831,United States
 0000931015,Polaris Inc.,operating,3790,Miscellaneous Transportation Equipment,DE,1231,United States
@@ -1343,6 +1347,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0000933972,374Water Inc.,operating,3621,Motors & Generators,DE,1231,United States
 0000933974,"Azenta, Inc.",operating,3559,"Special Industry Machinery, NEC",DE,0930,United States
 0000934549,ACACIA RESEARCH CORP,operating,6794,Patent Owners & Lessors,DE,1231,United States
+0000935015,ARTISAN PARTNERS FUNDS INC,investment,,,WI,0930,United States
 0000935036,"ACI WORLDWIDE, INC.",operating,7372,Services-Prepackaged Software,DE,1231,United States
 0000935419,"RCI HOSPITALITY HOLDINGS, INC.",operating,5812,Retail-Eating  Places,TX,0930,United States
 0000935703,"DOLLAR TREE, INC.",operating,5331,Retail-Variety Stores,VA,0130,United States
@@ -1896,6 +1901,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001130464,BLACK HILLS CORP /SD/,operating,4911,Electric Services,SD,1231,United States
 0001130598,"Traws Pharma, Inc.",operating,2834,Pharmaceutical Preparations,DE,1231,United States
 0001130713,"NEIGHBORHOOD INTELLIGENCE, INC.",operating,5961,Retail-Catalog & Mail-Order Houses,DE,1231,United States
+0001131013,GuideStone Funds,investment,,,DE,1231,United States
 0001131343,ALTERITY THERAPEUTICS LTD,other,2834,Pharmaceutical Preparations,Australia,0630,Australia
 0001131383,STANTEC INC,other,8711,Services-Engineering Services,,,Canada
 0001131399,GSK plc,other,2834,Pharmaceutical Preparations,United Kingdom,,United Kingdom
@@ -2182,6 +2188,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001281895,"ROCKET PHARMACEUTICALS, INC.",operating,2834,Pharmaceutical Preparations,DE,1231,United States
 0001281926,Eaton Vance Tax-Advantaged Global Dividend Opportunities Fund,other,,,,1031,United States
 0001282224,"Dolphin Entertainment, Inc.",operating,7200,Services-Personal Services,FL,1231,United States
+0001282631,NETLIST INC,operating,3674,Semiconductors & Related Devices,DE,0102,United States
 0001282637,NEWMARKET CORP,operating,2860,Industrial Organic Chemicals,VA,1231,United States
 0001282648,BATTALION OIL CORP,operating,1311,Crude Petroleum & Natural Gas,DE,1231,United States
 0001282957,GABELLI GLOBAL UTILITY & INCOME TRUST,other,,,DE,1231,United States
@@ -3004,6 +3011,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001507079,"Floor & Decor Holdings, Inc.",operating,5211,Retail-Lumber & Other Building Materials Dealers,DE,1231,United States
 0001507605,"MARA Holdings, Inc.",operating,6199,Finance Services,NV,1231,United States
 0001507957,Ideal Power Inc.,operating,3674,Semiconductors & Related Devices,DE,1231,United States
+0001508033,Staysail Series Trust,investment,,,DE,0831,United States
 0001508475,"VNET Group, Inc.",other,7370,"Services-Computer Programming, Data Processing, Etc.",,,China
 0001508478,Arcos Dorados Holdings Inc.,other,5812,Retail-Eating  Places,,1231,Uruguay
 0001508655,"Sixth Street Specialty Lending, Inc.",operating,,,DE,1231,United States
@@ -3252,6 +3260,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001560385,Liberty Media Corp,operating,4833,Television Broadcasting Stations,NV,1231,United States
 0001560672,Ellington Credit Co,operating,6798,Real Estate Investment Trusts,DE,0331,United States
 0001561032,"National Healthcare Properties, Inc.",operating,6798,Real Estate Investment Trusts,MD,1231,United States
+0001561540,Torex Resources Inc.,other,1040,Gold and Silver Ores,"Ontario, Canada",1231,Canada
 0001561550,"Datadog, Inc.",operating,7372,Services-Prepackaged Software,NV,1231,United States
 0001561785,FIRST TRUST EXCHANGE-TRADED FUND VII,investment,,,MA,,United States
 0001561861,"Grupo Aeromexico, S.A.B. de C.V.",other,4512,"Air Transportation, Scheduled",Mexico,1231,Mexico
@@ -4104,6 +4113,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001737953,"Replimune Group, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,0331,United States
 0001737995,"SkyAI, Inc.",operating,6199,Finance Services,NV,1231,United States
 0001738021,"Compass Therapeutics, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
+0001738699,WISeQey Corp.,other,7374,Services-Computer Processing & Data Preparation,"Virgin Islands, British",1231,Switzerland
 0001738758,"Cheer Holding, Inc.",operating,7374,Services-Computer Processing & Data Preparation,Cayman Islands,1231,China
 0001738827,"KLX Energy Services Holdings, Inc.",operating,1389,"Oil & Gas Field Services, NEC",,1231,United States
 0001738906,"111, Inc.",other,5912,Retail-Drug Stores and Proprietary Stores,Cayman Islands,1231,China
@@ -4702,6 +4712,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001832332,"Aveanna Healthcare Holdings, Inc.",operating,8082,Services-Home Health Care Services,DE,0101,United States
 0001832466,"Alignment Healthcare, Inc.",operating,6324,Hospital & Medical Service Plans,DE,1231,United States
 0001832483,Serve Robotics Inc. /DE/,operating,3569,"General Industrial Machinery & Equipment, NEC",DE,1231,United States
+0001832487,"Guerrilla RF, Inc.",operating,3674,Semiconductors & Related Devices,DE,1231,United States
 0001832511,P3 Health Partners Inc.,operating,8000,Services-Health Services,DE,1231,United States
 0001832871,BlackRock 2037 Municipal Target Term Trust,other,,,MD,1231,United States
 0001833141,Helus Pharma Inc.,other,2834,Pharmaceutical Preparations,"British Columbia, Canada",0331,Canada
@@ -5074,6 +5085,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001881472,Magic Empire Global Ltd,other,6199,Finance Services,"Virgin Islands, British",1231,Hong Kong
 0001881487,ProFrac Holding Corp.,operating,1389,"Oil & Gas Field Services, NEC",DE,1231,United States
 0001881551,Solidion Technology Inc.,operating,3690,"Miscellaneous Electrical Machinery, Equipment & Supplies",DE,1231,United States
+0001882198,Athena Technology Acquisition Corp. II,operating,4955,Hazardous Waste Management,DE,1231,United States
 0001882782,"Odyssey Therapeutics, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
 0001882879,Goldman Sachs ETF Trust II,investment,,,DE,0831,United States
 0001883085,Pagaya Technologies Ltd.,operating,6199,Finance Services,Israel,1231,United States
@@ -5139,6 +5151,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001898601,IPERIONX Ltd,other,1090,Miscellaneous Metal Ores,Australia,0630,United States
 0001898643,Mobilicom Ltd,other,3721,Aircraft,Australia,1231,Australia
 0001898718,GMR Solutions Inc.,operating,4700,Transportation Services,DE,1231,United States
+0001898722,Modern Mining Technology Corp.,other,4953,Refuse Systems,"British Columbia, Canada",1231,Canada
 0001898766,Trio Petroleum Corp,operating,1311,Crude Petroleum & Natural Gas,DE,1031,United States
 0001898795,"LiveWire Group, Inc.",operating,3751,"Motorcycles, Bicycles & Parts",DE,1231,United States
 0001899005,Beamr Imaging Ltd.,other,7372,Services-Prepackaged Software,Israel,1231,Israel
@@ -5236,6 +5249,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001931717,CCSC Technology International Holdings Ltd,other,3640,Electric Lighting & Wiring Equipment,Cayman Islands,0331,Hong Kong
 0001932072,LOBO TECHNOLOGIES LTD.,other,3751,"Motorcycles, Bicycles & Parts",,,China
 0001932393,GE HealthCare Technologies Inc.,operating,3844,X-Ray Apparatus & Tubes & Related Irradiation Apparatus,DE,1231,United States
+0001932470,AgiiPlus Inc.,other,6500,Real Estate,Cayman Islands,1231,China
 0001932737,ROBO.AI INC.,other,3711,Motor Vehicles & Passenger Car Bodies,Cayman Islands,1231,United Arab Emirates
 0001932770,Here Group Ltd,other,5945,"Retail-Hobby, Toy & Game Shops",Cayman Islands,0630,China
 0001933021,Plutus Financial Group Ltd,other,6200,"Security & Commodity Brokers, Dealers, Exchanges & Services",Cayman Islands,1231,China
@@ -5299,6 +5313,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001947016,"Starfighters Space, Inc.",operating,4512,"Air Transportation, Scheduled",DE,1231,United States
 0001947210,"High Roller Technologies, Inc.",operating,7900,Services-Amusement & Recreation Services,DE,1231,United States
 0001947244,U.S. GoldMining Inc.,operating,1040,Gold and Silver Ores,NV,1231,Canada
+0001947463,"National Capital Bancorp, Inc.",operating,6022,State Commercial Banks,VA,1231,United States
 0001948099,Mingteng International Corp Inc.,other,3442,"Metal Doors, Sash, Frames, Moldings & Trim",,1231,China
 0001948294,CL Workshop Group Ltd,other,2400,Lumber & Wood Products (No Furniture),"Virgin Islands, British",1231,Macau
 0001948436,J-Long Group Ltd,other,5600,Retail-Apparel & Accessory Stores,Cayman Islands,,Hong Kong
@@ -5311,6 +5326,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001951070,"McGraw Hill, Inc.",operating,2741,Miscellaneous Publishing,DE,0331,United States
 0001951089,Critical Metals Corp.,other,1000,Metal Mining,"Virgin Islands, British",,Australia
 0001951222,SEALSQ Corp,other,3674,Semiconductors & Related Devices,"Virgin Islands, British",1231,Switzerland
+0001951229,Reitar Logtech Holdings Ltd,other,6510,Real Estate Operators (No Developers) & Lessors,Cayman Islands,0331,Hong Kong
 0001951276,"SR Bancorp, Inc.",operating,6036,"Savings Institutions, Not Federally Chartered",MD,0630,United States
 0001951294,Forcendra Holding Ltd,other,7311,Services-Advertising Agencies,"Virgin Islands, British",1231,Singapore
 0001951667,CHEETAH NET SUPPLY CHAIN SERVICE INC.,operating,5010,Wholesale-Motor Vehicles & Motor Vehicle Parts & Supplies,DE,1231,United States
@@ -5414,6 +5430,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0001973062,VIDA Global Inc.,operating,7372,Services-Prepackaged Software,DE,1231,United States
 0001973239,ARM HOLDINGS PLC /UK,other,3674,Semiconductors & Related Devices,United Kingdom,0331,United Kingdom
 0001973266,"TKO Group Holdings, Inc.",operating,7900,Services-Amusement & Recreation Services,DE,1231,United States
+0001973276,LIS Technologies Inc,other,2810,Industrial Inorganic Chemicals,NV,1231,United States
 0001973832,AngloGold Ashanti PLC,other,1040,Gold and Silver Ores,United Kingdom,1231,United Kingdom
 0001974044,MoneyHero Ltd,other,7389,"Services-Business Services, NEC",Cayman Islands,1231,Singapore
 0001974138,NCR Atleos Corp,operating,3578,Calculating & Accounting Machines (No Electronic Computers),MD,1231,United States
@@ -5773,6 +5790,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002039060,Robin Energy Ltd.,other,4412,Deep Sea Foreign Transportation of  Freight,Marshall Islands,1231,Cyprus
 0002039072,DAVION HEALTHCARE PLC,other,3841,Surgical & Medical Instruments & Apparatus,Cyprus,1231,Ireland
 0002039273,Jaguar Uranium Corp.,operating,1000,Metal Mining,"British Columbia, Canada",1231,Canada (Federal Level)
+0002039458,Canary HBAR ETF,operating,6199,Finance Services,DE,1231,United States
 0002039461,Canary Litecoin ETF,operating,6221,Commodity Contracts Brokers & Dealers,DE,1231,United States
 0002039497,"Resolute Holdings Management, Inc.",operating,6199,Finance Services,NV,1231,United States
 0002039505,Canary XRP ETF,operating,6221,Commodity Contracts Brokers & Dealers,DE,1231,United States
@@ -5975,6 +5993,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002077785,Iris Acquisition Corp II,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
 0002077954,Evolution Global Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
 0002078008,Versigent PLC,operating,3714,Motor Vehicle Parts & Accessories,Jersey,1231,Switzerland
+0002078148,Zoar Ltd,other,2834,Pharmaceutical Preparations,Cayman Islands,0331,Hong Kong
 0002078265,Corgi ETF Trust I,investment,,,DE,1231,United States
 0002078416,"Liberty Live Holdings, Inc.",operating,7900,Services-Amusement & Recreation Services,NV,1231,United States
 0002078653,Range Capital Acquisition Corp II,operating,6770,Blank Checks,Cayman Islands,1231,United States
@@ -6114,6 +6133,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002093912,Praetorian Acquisition Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002094073,Clearthink 1 Acquisition Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002094076,Starlink AI Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,0131,United States
+0002094256,"Clywedog Therapeutics Holdings, Inc.",operating,2834,Pharmaceutical Preparations,DE,1231,United States
 0002094265,Mountain Lake Acquisition Corp. II,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002094433,"Suncrete, Inc.",operating,3272,"Concrete Products, Except Block & Brick",,1231,United States
 0002094496,Securitize Corp.,operating,6199,Finance Services,DE,1231,United States
@@ -6141,6 +6161,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002097986,Forefront Tech Holdings Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,British
 0002098242,Spring Valley Acquisition Corp. IV,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002098395,IMC Rare Earths Ltd,other,1000,Metal Mining,Cayman Islands,0331,Brazil
+0002098410,Bluerock Acquisition Corp. II,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002098430,Madison Air Solutions Corp,operating,3564,Industrial & Commercial Fans & Blowers & Air Purifing Equip,DE,1231,United States
 0002098669,United Acquisition Corp. I,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002098707,Burtech Acquisition Corp II,operating,6770,Blank Checks,Cayman Islands,1231,United States
@@ -6160,6 +6181,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002100704,East West Ave Acquisition Corp.,operating,6770,Blank Checks,NV,1130,United States
 0002100782,"Generate Biomedicines, Inc.",operating,2834,Pharmaceutical Preparations,DE,1231,United States
 0002100805,"Janus Living, Inc.",operating,6798,Real Estate Investment Trusts,MD,1231,United States
+0002100848,Versa Bancorp,other,6029,"Commercial Banks, NEC",DE,1231,Canada
 0002101135,Illumination Acquisition Corp. I,operating,6770,Blank Checks,Cayman Islands,1130,United States
 0002101240,SunScout Holding Ltd,other,3674,Semiconductors & Related Devices,Cayman Islands,0630,New Zealand
 0002101393,AmperCap Acquisition Co,operating,6770,Blank Checks,Cayman Islands,1130,United States
@@ -6171,6 +6193,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002102041,Inflection Point Acquisition Corp. VI,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002102123,Apogee Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002102155,Quantum Leap Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
+0002102713,Kensington Capital Acquisition Corp. VI,operating,2810,Industrial Inorganic Chemicals,Cayman Islands,1231,United States
 0002102771,Keystone Acquisition Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002102907,Resolution Minerals Ltd,other,1040,Gold and Silver Ores,Australia,0630,Australia
 0002103076,OPAY Ltd,other,6099,"Functions Related To Depository Banking, NEC",Cayman Islands,1231,Singapore
@@ -6185,6 +6208,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002104391,Catalyst Acquisition Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002104879,RMG ML Sports Holdings,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002104882,"EagleRock Land, LLC",operating,6792,Oil Royalty Traders,TX,1231,United States
+0002105038,Cizzle Brands Corp,other,2000,Food and Kindred Products,"British Columbia, Canada",0731,Canada
 0002105139,ADI GLOBAL DISTRIBUTION INC.,operating,5072,Wholesale-Hardware,DE,1231,United States
 0002105274,"InterPrivate Investment Partners V, Inc.",operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002105398,"Csquare, Inc.",operating,7370,"Services-Computer Programming, Data Processing, Etc.",DE,1231,United States
@@ -6256,6 +6280,7 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002128739,Atlantic Acquisition Corp I,operating,6770,Blank Checks,,1231,United States
 0002129056,Jones Ventures INTL Acquisition1 Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002129659,Freedom Metals Acquisition Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
+0002130357,"Anthropic, PBC",other,7372,Services-Prepackaged Software,DE,1231,United States
 0002130386,Yorkville International Capital Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002130606,"Obsidian Therapeutics, Inc.",operating,2834,Pharmaceutical Preparations,,1231,United States
 0002131040,Robinhood Ventures Fund II,operating,,,DE,0331,United States
@@ -6269,25 +6294,38 @@ cik,name,entity_type,sic,sic_description,state_of_incorporation,fiscal_year_end,
 0002133136,Market Technology Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002133239,Southern Cross Acquisition II Corp.,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002133719,NorthStrive Acquisition Corp I.,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
+0002133939,Football Manager SPAC Inc.,other,6770,Blank Checks,Cayman Islands,1231,Italy
 0002134856,Xterax Corp II,operating,6770,Blank Checks,Cayman Islands,1231,United States
+0002135590,Capital Group Multi-Asset Income ETF,investment,,,DE,0531,United States
+0002135658,Capital Group Multi-Asset Income Builder ETF,investment,,,DE,0531,United States
 0002136387,Real REMAX Group Inc.,operating,6531,Real Estate Agents & Managers (For Others),DE,1231,United States
 0002136530,Meridian3 Industrials Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002137497,William Blair ETF Trust,investment,,,DE,1231,United States
 0002137679,OceanLight Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,0531,United States
 0002137777,Research Alliance Corp IV,operating,6770,Blank Checks,Cayman Islands,1231,United States
+0002137779,Research Alliance Corp V,other,6770,Blank Checks,Cayman Islands,1231,United States
 0002137965,TCGX Acquisition Corp.,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
 0002138186,"Narragansett Bancorp, Inc.",operating,6036,"Savings Institutions, Not Federally Chartered",,1231,United States
 0002139097,"TRex Bio, Inc.",operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
 0002139246,Viking Acquisition Corp. II,operating,6770,Blank Checks,DE,1231,United States
 0002140030,"Thunder Bridge Capital Partners V, Ltd.",operating,6770,Blank Checks,Cayman Islands,1231,United States
+0002140859,Talawar Tx Inc.,operating,2836,"Biological Products, (No Diagnostic Substances)",DE,1231,United States
 0002141406,Accelevation Holdings Corp.,operating,3620,Electrical Industrial Apparatus,DE,1231,United States
 0002141616,Amaero Inc.,operating,3390,Miscellaneous Primary Metal Products,DE,1231,United States
+0002142627,BHAV Acquisition Corp II,operating,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
+0002142855,"PBT Land & Minerals, Inc.",operating,6792,Oil Royalty Traders,TX,1231,United States
 0002143673,Uranium Royalty Corp.,operating,1090,Miscellaneous Metal Ores,DE,0430,United States
 0002143850,"CITY THERAPEUTICS, INC.",other,2834,Pharmaceutical Preparations,DE,1231,United States
 0002145089,WINDWARD BIO GROUP AG,other,2836,"Biological Products, (No Diagnostic Substances)",Switzerland,1231,Switzerland
+0002145371,"Quantum Space, Inc.",other,3760,Guided Missiles & Space Vehicles & Parts,DE,1231,United States
+0002145470,DS SMITH PLC,other,2650,Paperboard Containers & Boxes,United Kingdom,0430,United Kingdom
 0002145659,JATT III Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002146310,Inflection Point Acquisition Corp. VIII,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002147219,Rainier Acquisition Corp,operating,6770,Blank Checks,Cayman Islands,1231,United States
+0002148436,Southport Acquisition Corp. II,operating,6770,Blank Checks,Cayman Islands,1231,United States
 0002149916,TCGX Acquisition Corp. II,other,6770,Blank Checks,Cayman Islands,1231,Cayman Islands
 0002152623,"Navient Holdings, Inc.",operating,6211,"Security Brokers, Dealers & Flotation Companies",DE,1231,United States
+0002152859,Navigator Gas plc,other,4412,Deep Sea Foreign Transportation of  Freight,United Kingdom,1231,United Kingdom
 0002153598,Frazier Life Sciences Acquisition Corp. II,other,6770,Blank Checks,Cayman Islands,1231,United States
+0002155396,Brookfield Infrastructure Partners Inc.,other,,,"British Columbia, Canada",1231,United States
+0002161815,Brookfield Corp Ltd.,other,6512,Opeators of  Nonresidential Buildings,Bermuda,1231,United States

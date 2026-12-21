@@ -28,6 +28,7 @@ import contextlib
 import copy
 import csv
 import dataclasses
+import gzip
 import http.client
 import io
 import json
@@ -38,9 +39,10 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import zlib
 from pathlib import Path
 
-__all__ = ["frame", "issuer", "issuers", "meta", "refresh", "securities", "security"]
+__all__ = ["frame", "issuer", "issuers", "meta", "refresh", "securities", "securities_for_issuer", "security"]
 
 REPO = "zhuy9/security-master"
 FILES = ("meta.json", "securities.csv", "issuers.csv")
@@ -55,6 +57,7 @@ class _Snapshot:
     by_figi: dict[str, dict]
     by_ticker: dict[str, dict]
     issuers: dict[str, dict]
+    by_cik: dict[str, list[dict]]
     checked: float  # when GitHub last confirmed this is the latest; inf when pinned
 
 
@@ -79,8 +82,15 @@ def _http(url: str, tries: int = 3) -> bytes:
     """GET with three tries: one dropped connection must not fail a whole run. A 4xx is final."""
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=30) as resp:
-                return resp.read()
+            request = urllib.request.Request(url, headers={"Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(request, timeout=30) as resp:
+                body = resp.read()
+                if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                    try:
+                        return gzip.decompress(body)
+                    except (EOFError, zlib.error) as e:
+                        raise OSError("invalid gzip response") from e
+                return body
         except (OSError, http.client.HTTPException) as e:
             if attempt == tries - 1 or getattr(e, "code", 500) < 500:
                 raise
@@ -121,7 +131,7 @@ def _save(path: Path | None, raw: dict) -> None:
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps(raw))
+        tmp.write_bytes(gzip.compress(json.dumps(raw).encode(), compresslevel=1))
         os.replace(tmp, path)
         _touch(path)
     except OSError:
@@ -133,27 +143,63 @@ def _read(path: Path | None) -> dict | None:
     if path is None:
         return None
     try:
-        raw = json.loads(path.read_text())
-    except (OSError, ValueError):
+        body = path.read_bytes()
+        if body.startswith(b"\x1f\x8b"):  # older caches are plain JSON
+            body = gzip.decompress(body)
+        raw = json.loads(body)
+    except (OSError, ValueError, EOFError, zlib.error):
         return None
     return raw if isinstance(raw, dict) and {"commit", *FILES} <= raw.keys() else None
+
+
+def _records(text: str):
+    reader = csv.reader(io.StringIO(text))
+    header = next(reader, [])
+    # Pool only low-cardinality fields, scoped to one table.
+    shared = {"status", "first_seen", "last_seen", "sector", "exchange", "security_type",
+              "entity_type", "sic", "sic_description", "state_of_incorporation", "fiscal_year_end", "country"}
+    positions = [i for i, name in enumerate(header) if name in shared]
+    intern = {}.setdefault
+    width = len(header)
+    for values in reader:
+        if not values:
+            continue
+        if len(values) != width:  # preserve DictReader's handling of ragged rows
+            row = dict(zip(header, values))
+            if len(values) > width:
+                row[None] = values[width:]
+            else:
+                row.update(dict.fromkeys(header[len(values):]))
+            yield row
+            continue
+        for i in positions:
+            values[i] = intern(values[i], values[i])
+        yield dict(zip(header, values))
 
 
 def _build(raw: dict, old: _Snapshot | None, checked: float) -> _Snapshot:
     if old is not None and old.commit == raw["commit"]:
         return dataclasses.replace(old, checked=checked)  # same data: keep the indexes
-    rows = list(csv.DictReader(io.StringIO(raw["securities.csv"])))
+    rows = []
     by_ticker = {}
-    # Active rows win a ticker; among delisted ones, the latest to leave.
-    for row in sorted(rows, key=lambda r: (r["status"] == "active", r["last_seen"])):
-        by_ticker[row["ticker"]] = row
+    by_cik = {}
+    for row in _records(raw["securities.csv"]):
+        rows.append(row)
+        if row.get("cik"):
+            by_cik.setdefault(row["cik"], []).append(row)
+        ticker = row["ticker"]
+        rank = (row["status"] == "active", row["last_seen"])
+        prev = by_ticker.get(ticker)
+        if prev is None or rank >= (prev["status"] == "active", prev["last_seen"]):
+            by_ticker[ticker] = row
     return _Snapshot(
         commit=raw["commit"],
         meta=json.loads(raw["meta.json"]),
         rows=rows,
         by_figi={r["composite_figi"]: r for r in rows},
         by_ticker=by_ticker,
-        issuers={r["cik"]: r for r in csv.DictReader(io.StringIO(raw["issuers.csv"]))},
+        by_cik=by_cik,
+        issuers={r["cik"]: r for r in _records(raw["issuers.csv"])},
         checked=checked,
     )
 
@@ -200,7 +246,7 @@ def _refresh(old: _Snapshot | None, force: bool = False) -> _Snapshot:
 def _current() -> _Snapshot:
     global _snapshot
     snap = _snapshot
-    if snap is not None and time.time() - snap.checked < _ttl():
+    if snap is not None and (snap.checked == math.inf or time.time() - snap.checked < _ttl()):
         return snap
     # Only the first load waits. Once there is a copy, a call that finds another thread mid-check
     # serves that copy instead of queueing behind the network.
@@ -220,7 +266,8 @@ def security(id: str, /) -> dict | None:
     BRK-B). For a ticker, the active row wins over delisted rows that once used it."""
     snap = _current()
     key = id.strip().upper()
-    row = snap.by_figi.get(key) if FIGI.fullmatch(key) else snap.by_ticker.get(re.sub(r"[./ ]", "-", key))
+    row = snap.by_figi.get(key) if key.startswith("BBG") and FIGI.fullmatch(key) else snap.by_ticker.get(
+        key.replace(".", "-").replace("/", "-").replace(" ", "-"))
     return dict(row) if row else None
 
 
@@ -232,6 +279,12 @@ def issuer(cik: str | int) -> dict | None:
 
 def securities(active_only: bool = True) -> list[dict]:
     return [dict(r) for r in _current().rows if not active_only or r["status"] == "active"]
+
+
+def securities_for_issuer(cik: str | int, active_only: bool = True) -> list[dict]:
+    """Listings for one CIK in file order, including delisted rows when requested."""
+    rows = _current().by_cik.get(str(cik).strip().zfill(10), ())
+    return [dict(r) for r in rows if not active_only or r["status"] == "active"]
 
 
 def issuers() -> list[dict]:

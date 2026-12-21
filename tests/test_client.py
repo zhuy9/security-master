@@ -1,6 +1,7 @@
 """Checks for the security_master client against a fake GitHub and a fake clock. No network.
 Run: python tests/test_client.py"""
 
+import gzip
 import io
 import json
 import os
@@ -76,7 +77,9 @@ def fresh(ttl: int = 3600, pin: str | None = None) -> tuple[FakeGitHub, list[flo
 
 def test_http_retries_a_dropped_connection_then_gives_up() -> None:
     reset = urllib.error.URLError("connection reset")
-    flaky = [reset, reset, io.BytesIO(b"data")]
+    response = io.BytesIO(b"data")
+    response.headers = {}
+    flaky = [reset, reset, response]
     with mock.patch.object(sm, "time"), mock.patch("urllib.request.urlopen", side_effect=flaky) as urlopen:  # no sleeps
         assert REAL_HTTP("https://example.org/x") == b"data" and urlopen.call_count == 3
         urlopen.reset_mock()
@@ -115,6 +118,31 @@ def test_the_builder_writes_the_columns_these_checks_feed_the_client() -> None:
     # Released clients keep downloading new data, so a column change here must be a deliberate one.
     assert HEADER == ",".join(SECURITY_COLS) + "\n"
     assert ISSUERS.splitlines()[0] == ",".join(ISSUER_COLS)
+
+
+def test_compressed_response_and_legacy_cache() -> None:
+    response = io.BytesIO(gzip.compress(b"data"))
+    response.headers = {"Content-Encoding": "gzip"}
+    with mock.patch("urllib.request.urlopen", return_value=response) as get:
+        assert REAL_HTTP("https://example.org/x") == b"data"
+        assert get.call_args.args[0].get_header("Accept-encoding") == "gzip"
+    with tempfile.TemporaryDirectory() as root:
+        path = Path(root, "main.json")
+        raw = {"commit": V1, **COMMITS[V1]}
+        path.write_text(json.dumps(raw))
+        assert sm._read(path) == raw
+        sm._save(path, raw)
+        assert gzip.decompress(path.read_bytes()) and sm._read(path) == raw
+        path.write_bytes(path.read_bytes()[:-3])
+        assert sm._read(path) is None
+
+
+def test_issuer_listings() -> None:
+    fresh()
+    assert sm.securities_for_issuer(1) == []
+    assert sm.securities_for_issuer("0000000001", False) == [sm.security("BBG000OLD001")]
+    sm.securities_for_issuer(320193)[0].clear()
+    assert sm.securities_for_issuer(" 320193 ") == [sm.security("AAPL")]
 
 
 def test_lookups() -> None:
@@ -258,7 +286,7 @@ def test_a_build_this_client_cannot_parse_is_not_cached_and_old_data_keeps_servi
     github.head = V3
     clock[0] += 3601
     assert sm.security("AAPL")["cik"] == "0000320193" and sm.meta()["commit"] == V1
-    assert json.loads(next(Path(os.environ["SECURITY_MASTER_CACHE"]).iterdir()).read_text())["commit"] == V1
+    assert sm._read(next(Path(os.environ["SECURITY_MASTER_CACHE"]).iterdir()))["commit"] == V1
     github.calls.clear()
     clock[0] += 30
     sm.security("AAPL")
