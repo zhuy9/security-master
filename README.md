@@ -30,6 +30,7 @@ import security_master as sm
 sm.security("BRK.B")          # by ticker, in any form: BRK.B, BRK/B, BRK B, BRK-B
 sm.security("BBG000DWG505")   # by composite FIGI
 sm.issuer(1067983)            # by SEC CIK, with or without leading zeros
+sm.securities_for_issuer(1067983)  # active listings in file order, or pass active_only=False for all
 sm.securities()               # every active row as dicts; securities(active_only=False) for all
 sm.frame()                    # pandas DataFrame of securities joined to issuers
 sm.meta()                     # build date, counts, and the commit the data comes from

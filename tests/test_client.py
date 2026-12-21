@@ -137,6 +137,14 @@ def test_compressed_response_and_legacy_cache() -> None:
         assert sm._read(path) is None
 
 
+def test_issuer_listings() -> None:
+    fresh()
+    assert sm.securities_for_issuer(1) == []
+    assert sm.securities_for_issuer("0000000001", False) == [sm.security("BBG000OLD001")]
+    sm.securities_for_issuer(320193)[0].clear()
+    assert sm.securities_for_issuer(" 320193 ") == [sm.security("AAPL")]
+
+
 def test_lookups() -> None:
     fresh()
     for form in ("BRK-B", "BRK.B", "brk/b", "BRK B", "BBG000DWG505"):
