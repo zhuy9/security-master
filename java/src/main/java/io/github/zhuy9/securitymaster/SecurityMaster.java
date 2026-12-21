@@ -403,7 +403,14 @@ public final class SecurityMaster {
             p.putAll(Map.of("commit", raw.commit, "meta.json", raw.meta, "securities.csv", raw.securities, "issuers.csv", raw.issuers));
             try (OutputStream file = Files.newOutputStream(tmp, StandardOpenOption.CREATE_NEW);
                  OutputStream out = new GZIPOutputStream(new BufferedOutputStream(file))) {
-                p.storeToXML(out, null);
+                // XML normalizes literal CR and CRLF. Character references survive parsing.
+                if (p.values().stream().anyMatch(v -> v.toString().contains("\r"))) {
+                    ByteArrayOutputStream xml = new ByteArrayOutputStream();
+                    p.storeToXML(xml, null);
+                    out.write(xml.toString(StandardCharsets.UTF_8).replace("\r", "&#13;").getBytes(StandardCharsets.UTF_8));
+                } else {
+                    p.storeToXML(out, null);
+                }
             }
             Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE);
             touch(path);
