@@ -208,8 +208,15 @@ def _refresh(old: _Snapshot | None, force: bool = False) -> _Snapshot:
     pin = os.environ.get("SECURITY_MASTER_REF")
     path = _cache_file(pin)
     raw = _read(path)
+    cached = None
+    if raw is not None:
+        try:
+            checked = math.inf if pin else path.stat().st_mtime
+            cached = _build(raw, old, checked)
+        except (OSError, ValueError, KeyError, TypeError, csv.Error):
+            pass  # A readable cache can contain unusable tables. Retry from GitHub.
     if pin:
-        if raw is None:
+        if cached is None:
             try:
                 raw = _download(pin)
             except urllib.error.HTTPError as e:
@@ -217,15 +224,15 @@ def _refresh(old: _Snapshot | None, force: bool = False) -> _Snapshot:
             snap = _build(raw, old, math.inf)
             _save(path, raw)
             return snap
-        return _build(raw, old, math.inf)
-    if not force and old is None and raw and time.time() - path.stat().st_mtime < _ttl():
-        return _build(raw, None, path.stat().st_mtime)  # another process checked recently
+        return cached
+    if not force and old is None and cached and time.time() - cached.checked < _ttl():
+        return cached  # another process checked recently
     try:
         # With a copy to serve, one try: the caller is waiting, and a failed check retries in a minute.
-        head = _head(3 if force or (old is None and raw is None) else 1)
-        if raw is not None and raw["commit"] == head:
+        head = _head(3 if force or (old is None and cached is None) else 1)
+        if cached is not None and cached.commit == head:
             _touch(path)  # still the latest: processes that start within the TTL skip their check
-            return _build(raw, old, time.time())
+            return dataclasses.replace(cached, checked=time.time())
         if old is not None and old.commit == head:
             return dataclasses.replace(old, checked=time.time())  # memory is current; the disk copy isn't
         fresh = _download(head)
@@ -238,9 +245,9 @@ def _refresh(old: _Snapshot | None, force: bool = False) -> _Snapshot:
         retry = time.time() - _ttl() + 60  # offline, or a build this client can't parse: try again in a minute
         if old is not None:
             return dataclasses.replace(old, checked=retry)
-        if raw is None:
+        if cached is None:
             raise RuntimeError(f"security-master: no cached data yet, and loading it from GitHub failed: {e!r}") from e
-        return _build(raw, None, retry)
+        return dataclasses.replace(cached, checked=retry)
 
 
 def _current() -> _Snapshot:

@@ -137,6 +137,15 @@ def test_compressed_response_and_legacy_cache() -> None:
         assert sm._read(path) is None
 
 
+def test_bad_cached_schema_is_replaced_even_at_the_same_commit() -> None:
+    for pin in (None, V1):
+        fresh(pin=pin)
+        path = sm._cache_file(pin)
+        sm._save(path, {"commit": V1, **COMMITS[V3]})
+        assert sm.security("AAPL")
+        assert sm._read(path)["securities.csv"] == COMMITS[V1]["securities.csv"]
+
+
 def test_issuer_listings() -> None:
     fresh()
     assert sm.securities_for_issuer(1) == []
