@@ -107,6 +107,7 @@ import io.github.zhuy9.securitymaster.SecurityMaster;
 
 SecurityMaster.security("BRK.B");         // Optional<Security>, by ticker in any form or by composite FIGI
 SecurityMaster.issuer(1067983);           // Optional<Issuer>, by SEC CIK; or issuer("0001067983")
+SecurityMaster.securitiesForIssuer(1067983); // pass false as a second argument for all listings
 SecurityMaster.securities();              // every active row; securities(false) for all
 SecurityMaster.issuers();
 SecurityMaster.meta();                    // Meta(commit, json): the commit, and meta.json as text
