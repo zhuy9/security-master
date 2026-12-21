@@ -60,9 +60,9 @@ public final class SecurityMaster {
     record Raw(String commit, String meta, String securities, String issuers) {}
 
     record Snapshot(String commit, String meta, List<Security> rows, Map<String, Security> byFigi,
-            Map<String, Security> byTicker, Map<String, Issuer> issuers, double checked) { // checked: +inf when pinned
+            Map<String, Security> byTicker, Map<String, Issuer> issuers, Map<String, List<Security>> byCik, double checked) { // checked: +inf when pinned
         Snapshot at(double when) {
-            return new Snapshot(commit, meta, rows, byFigi, byTicker, issuers, when);
+            return new Snapshot(commit, meta, rows, byFigi, byTicker, issuers, byCik, when);
         }
     }
 
@@ -117,7 +117,7 @@ public final class SecurityMaster {
     public static Optional<Security> security(String id) {
         Snapshot s = current();
         String key = strip(id).toUpperCase(Locale.ROOT);
-        return Optional.ofNullable(FIGI.matcher(key).matches() ? s.byFigi.get(key) : s.byTicker.get(key.replaceAll("[./ ]", "-")));
+        return Optional.ofNullable(key.startsWith("BBG") && FIGI.matcher(key).matches() ? s.byFigi.get(key) : s.byTicker.get(key.replace('.', '-').replace('/', '-').replace(' ', '-')));
     }
 
     /** An issuer by SEC CIK, with or without leading zeros. */
@@ -129,6 +129,25 @@ public final class SecurityMaster {
 
     public static Optional<Issuer> issuer(long cik) {
         return issuer(Long.toString(cik));
+    }
+
+    /** Listings for one CIK in file order. */
+    public static List<Security> securitiesForIssuer(String cik, boolean activeOnly) {
+        String key = strip(cik);
+        List<Security> rows = current().byCik.getOrDefault("0".repeat(Math.max(0, 10 - key.length())) + key, List.of());
+        return activeOnly ? rows.stream().filter(r -> r.status().equals("active")).toList() : List.copyOf(rows);
+    }
+
+    public static List<Security> securitiesForIssuer(String cik) {
+        return securitiesForIssuer(cik, true);
+    }
+
+    public static List<Security> securitiesForIssuer(long cik) {
+        return securitiesForIssuer(Long.toString(cik));
+    }
+
+    public static List<Security> securitiesForIssuer(long cik, boolean activeOnly) {
+        return securitiesForIssuer(Long.toString(cik), activeOnly);
     }
 
     public static List<Security> securities() {
@@ -164,7 +183,7 @@ public final class SecurityMaster {
 
     static Snapshot current() {
         Snapshot snap = snapshot;
-        if (snap != null && clock.getAsDouble() - snap.checked < ttl()) return snap;
+        if (snap != null && (snap.checked == Double.POSITIVE_INFINITY || clock.getAsDouble() - snap.checked < ttl())) return snap;
         // Only the first load waits. Once there is a copy, a call that finds another thread mid-check
         // serves that copy instead of queueing behind the network.
         if (snap == null) LOCK.lock();
@@ -224,15 +243,17 @@ public final class SecurityMaster {
         List<Security> rows = table("securities.csv", raw.securities, SECURITY_COLS, v -> new Security(v[0], v[1], v[2],
                 v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], v[11], v[12], v[13]), "composite_figi", "ticker", "status", "last_seen");
         Map<String, Security> byFigi = new HashMap<>(), byTicker = new HashMap<>();
-        for (Security r : rows) byFigi.put(r.compositeFigi(), r);
-        // Active rows win a ticker; among delisted ones, the latest to leave. List.sort is stable, like sorted().
-        List<Security> order = new ArrayList<>(rows);
-        order.sort(Comparator.comparing((Security r) -> r.status().equals("active")).thenComparing(Security::lastSeen));
-        for (Security r : order) byTicker.put(r.ticker(), r);
+        Map<String, List<Security>> byCik = new HashMap<>();
+        Comparator<Security> rank = Comparator.comparing((Security r) -> r.status().equals("active")).thenComparing(Security::lastSeen);
+        for (Security r : rows) {
+            byFigi.put(r.compositeFigi(), r);
+            byTicker.merge(r.ticker(), r, (prev, next) -> rank.compare(prev, next) > 0 ? prev : next);
+            if (!r.cik().isEmpty()) byCik.computeIfAbsent(r.cik(), k -> new ArrayList<>(1)).add(r);
+        }
         Map<String, Issuer> issuers = new LinkedHashMap<>(); // issuers() keeps file order, like a dict
         for (Issuer i : table("issuers.csv", raw.issuers, ISSUER_COLS, v -> new Issuer(v[0], v[1], v[2], v[3], v[4],
                 v[5], v[6], v[7]), "cik")) issuers.put(i.cik(), i);
-        return new Snapshot(raw.commit, raw.meta, List.copyOf(rows), byFigi, byTicker, issuers, checked);
+        return new Snapshot(raw.commit, raw.meta, List.copyOf(rows), byFigi, byTicker, issuers, byCik, checked);
     }
 
     /** Rows of a CSV mapped by header name: new columns are ignored, order doesn't matter, absent ones are "". */

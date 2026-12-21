@@ -227,6 +227,10 @@ public final class SecurityMasterTest {
         for (String form : List.of("BRK-B", "BRK.B", "brk/b", "BRK B", " BRK-B\u00a0", "BBG000DWG505")) {
             check(SecurityMaster.security(form).orElseThrow().compositeFigi().equals("BBG000DWG505"), form);
         }
+        check(SecurityMaster.securitiesForIssuer(1).isEmpty(), "delisted hidden");
+        check(SecurityMaster.securitiesForIssuer("0000000001", false).equals(
+                List.of(SecurityMaster.security("BBG000OLD001").orElseThrow())), "delisted listing");
+        check(SecurityMaster.securitiesForIssuer(320193).equals(List.of(SecurityMaster.security("AAPL").orElseThrow())), "active listing");
         check(name("BRK-B").equals("BERKSHIRE HATHAWAY, CL B"), "quoted comma survives");
         check(name("XYZ").equals("NEW XYZ ETF"), "the active row wins a reused ticker");
         check(SecurityMaster.security("BBG000OLD001").orElseThrow().status().equals("delisted"), "still reachable by FIGI");
