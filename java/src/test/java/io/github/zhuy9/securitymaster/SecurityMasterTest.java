@@ -232,6 +232,14 @@ public final class SecurityMasterTest {
         }
     }
 
+    static void testCacheLineEndings() throws IOException {
+        fresh(null);
+        Path path = SecurityMaster.cacheFile(null);
+        var raw = new SecurityMaster.Raw(V1, "{}\r\n", "a,b\r\n1,\"x\ry\"\r\n", "&#13;\n");
+        SecurityMaster.save(path, raw);
+        check(raw.equals(SecurityMaster.read(path)), "CR and CRLF survive XML parsing");
+    }
+
     static void testLookups() throws IOException {
         fresh(null);
         for (String form : List.of("BRK-B", "BRK.B", "brk/b", "BRK B", " BRK-B\u00a0", "BBG000DWG505")) {
