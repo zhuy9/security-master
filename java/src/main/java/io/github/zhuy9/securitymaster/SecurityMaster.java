@@ -13,6 +13,8 @@ import java.util.*;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.*;
 import java.util.regex.*;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 /**
  * Lookups into security-master: US exchange-listed stocks, ETFs and closed-end funds keyed by
@@ -327,6 +329,7 @@ public final class SecurityMaster {
         URI uri = URI.create(url);
         Proxy proxy = proxy(uri);
         HttpURLConnection c = (HttpURLConnection) (proxy == null ? uri.toURL().openConnection() : uri.toURL().openConnection(proxy));
+        c.setRequestProperty("Accept-Encoding", "gzip");
         c.setConnectTimeout(timeoutMillis);
         c.setReadTimeout(timeoutMillis);
         if (c.getResponseCode() / 100 != 2) throw new HttpStatusException(url, c.getResponseCode());
@@ -334,6 +337,11 @@ public final class SecurityMaster {
             byte[] body = in.readAllBytes();
             long expected = c.getContentLengthLong(); // a connection dropped mid-body reads as an early end, not an error
             if (expected >= 0 && body.length != expected) throw new IOException("got " + body.length + " of " + expected + " bytes from " + url);
+            if ("gzip".equalsIgnoreCase(c.getContentEncoding())) {
+                try (InputStream gzip = new GZIPInputStream(new ByteArrayInputStream(body))) {
+                    return gzip.readAllBytes();
+                }
+            }
             return body;
         }
     }
@@ -365,7 +373,8 @@ public final class SecurityMaster {
             tmp = path.resolveSibling("." + path.getFileName() + "." + ProcessHandle.current().pid() + "." + Thread.currentThread().getId() + ".tmp");
             Properties p = new Properties();
             p.putAll(Map.of("commit", raw.commit, "meta.json", raw.meta, "securities.csv", raw.securities, "issuers.csv", raw.issuers));
-            try (OutputStream out = Files.newOutputStream(tmp, StandardOpenOption.CREATE_NEW)) {
+            try (OutputStream file = Files.newOutputStream(tmp, StandardOpenOption.CREATE_NEW);
+                 OutputStream out = new GZIPOutputStream(new BufferedOutputStream(file))) {
                 p.storeToXML(out, null);
             }
             Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE);
@@ -384,8 +393,17 @@ public final class SecurityMaster {
     static Raw read(Path path) {
         if (path == null) return null;
         Properties p = new Properties();
-        try (InputStream in = Files.newInputStream(path)) {
-            p.loadFromXML(in);
+        try (BufferedInputStream in = new BufferedInputStream(Files.newInputStream(path))) {
+            in.mark(2);
+            boolean compressed = in.read() == 0x1f && in.read() == 0x8b;
+            in.reset();
+            if (compressed) {
+                try (InputStream gzip = new GZIPInputStream(in)) {
+                    p.loadFromXML(new ByteArrayInputStream(gzip.readAllBytes()));
+                }
+            } else {
+                p.loadFromXML(in);
+            }
         } catch (IOException | IllegalArgumentException e) {
             return null;
         }

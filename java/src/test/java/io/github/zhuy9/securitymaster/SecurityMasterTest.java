@@ -145,6 +145,14 @@ public final class SecurityMasterTest {
                 ex.getResponseBody().flush();
                 throw new IOException("drop the connection");
             }
+            if (step.equals("200") && "gzip".equals(ex.getRequestHeaders().getFirst("Accept-Encoding"))) {
+                var bytes = new java.io.ByteArrayOutputStream();
+                try (var gzip = new java.util.zip.GZIPOutputStream(bytes)) {
+                    gzip.write(body);
+                }
+                body = bytes.toByteArray();
+                ex.getResponseHeaders().set("Content-Encoding", "gzip");
+            }
             ex.sendResponseHeaders(Integer.parseInt(step), body.length);
             ex.getResponseBody().write(body);
             ex.close();
