@@ -202,8 +202,16 @@ public final class SecurityMaster {
         String pin = env("SECURITY_MASTER_REF");
         Path path = cacheFile(pin);
         Raw raw = read(path);
+        Snapshot cached = null;
+        if (raw != null) {
+            try {
+                cached = build(raw, old, pin == null ? mtime(path) : Double.POSITIVE_INFINITY);
+            } catch (IllegalArgumentException ignored) {
+                // XML can parse even when the contained tables are unusable.
+            }
+        }
         if (pin != null) {
-            if (raw != null) return build(raw, old, Double.POSITIVE_INFINITY);
+            if (cached != null) return cached;
             try {
                 raw = download(pin);
             } catch (HttpStatusException e) {
@@ -213,14 +221,13 @@ public final class SecurityMaster {
             save(path, raw);
             return snap;
         }
-        double mtime = raw == null ? Double.NEGATIVE_INFINITY : mtime(path);
-        if (!force && old == null && clock.getAsDouble() - mtime < ttl()) return build(raw, null, mtime); // another process checked recently
+        if (!force && old == null && cached != null && clock.getAsDouble() - cached.checked < ttl()) return cached; // another process checked recently
         try {
             // With a copy to serve, one try: the caller is waiting, and a failed check retries in a minute.
-            String head = head(force || (old == null && raw == null) ? 3 : 1);
-            if (raw != null && raw.commit.equals(head)) {
+            String head = head(force || (old == null && cached == null) ? 3 : 1);
+            if (cached != null && cached.commit.equals(head)) {
                 touch(path); // still the latest: processes that start within the TTL skip their check
-                return build(raw, old, clock.getAsDouble());
+                return cached.at(clock.getAsDouble());
             }
             if (old != null && old.commit.equals(head)) return old.at(clock.getAsDouble()); // memory is current; the disk copy isn't
             Raw fresh = download(head);
@@ -231,8 +238,8 @@ public final class SecurityMaster {
             if (force) throw e;
             double retry = clock.getAsDouble() - ttl() + 60; // try again in a minute
             if (old != null) return old.at(retry);
-            if (raw == null) throw new IllegalStateException("security-master: no cached data yet, and loading it from GitHub failed: " + e, e);
-            return build(raw, null, retry);
+            if (cached == null) throw new IllegalStateException("security-master: no cached data yet, and loading it from GitHub failed: " + e, e);
+            return cached.at(retry);
         }
     }
 
